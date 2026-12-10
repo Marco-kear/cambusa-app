@@ -1,0 +1,6 @@
+import{aA as l,b3 as p}from"./index-DIQ07Cxq.js";async function f(i,n,r="text/plain"){if(l){const t=await p("downloads");if(!t)throw new Error("Download non disponibile in questa anteprima");await t.save({filename:i,data:new Blob([n],{type:r})});return}const s=URL.createObjectURL(new Blob([n],{type:r})),e=document.createElement("a");e.href=s,e.download=i,document.body.appendChild(e),e.click(),e.remove(),setTimeout(()=>URL.revokeObjectURL(s),2e3)}function d(i){const n=r=>{const s=r==null?"":typeof r=="number"?String(r).replace(".",","):String(r);return/[";\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};return"\uFEFF"+i.map(r=>r.map(n).join(";")).join(`
+`)}function h(i){const n=i.replace(/^﻿/,""),r=(n.split(`
+`)[0].match(/;/g)?.length??0)>=(n.split(`
+`)[0].match(/,/g)?.length??0)?";":",",s=[];let e=[],t="",c=!1;for(let a=0;a<n.length;a++){const o=n[a];c?o==='"'&&n[a+1]==='"'?(t+='"',a++):o==='"'?c=!1:t+=o:o==='"'?c=!0:o===r?(e.push(t),t=""):o===`
+`||o==="\r"?(o==="\r"&&n[a+1]===`
+`&&a++,e.push(t),s.push(e),e=[],t=""):t+=o}return(t||e.length)&&(e.push(t),s.push(e)),s.filter(a=>a.some(o=>o.trim()))}async function w(i){try{return await navigator.clipboard.writeText(i),!0}catch{return!1}}export{w as c,f as d,h as p,d as t};
